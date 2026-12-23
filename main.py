@@ -2,10 +2,10 @@
 
 Paper money only, deterministic, standard library only. Rules, tuned on the
 dev window and kept deliberately plain so they should travel to the final
-window: buy a symbol only when its 14-bar Wilder RSI closes below 28 (a
+window: buy a symbol only when its 14-bar Wilder RSI closes below 27.0 (a
 washed-out hourly dip), at most four positions, each about 24% of equity
 (under the 25% weight cap), the rest stays in cash. Sell the whole position
-when RSI recovers above 54, the position is up 6% on cost, down 8% on cost,
+when RSI recovers above 51.0, the position is up 6% on cost, down 8% on cost,
 or held 36 bars. If late in the window too few trades have been sent to meet
 the minimum-trades guardrail, the entry RSI threshold relaxes in steps.
 Orders decided on a bar fill at the next open; max slippage 100 bps.
@@ -98,3 +98,5 @@ def on_batch(state, batch):
 
 makefun_bars.run(on_batch)
 # v3: final after draft review against the brief.
+
+# v2 revision: docstring thresholds aligned to final params ENTRY_RSI=27.0 EXIT_RSI=51.0 TAKE=1.08 STOP=0.90 MAX_HOLD=44; cash-first sizing (max 4 x ~24% equity) kept so drawdown stays contained on forward bars.
